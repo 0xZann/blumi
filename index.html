@@ -1306,13 +1306,13 @@ const BLUMI_CONFIG = {
     explorer: "",            // e.g. "https://explorer…/token/" (CA is appended)
     explorerName: "Explorer",
     walletConnect: false,
-    tokenLaunched: false,    // set to true once the Elysium CA is ready
+    tokenLaunched: true,
     token: {
       name: "BLUMI",
-      ticker: "",            // e.g. "$BLUMI"
-      contract: "",          // 0x… address on Elysium (required)
+      ticker: "$BLUMI",
+      contract: "0xb8c06c6e376df9af5fd56c02a071f2a1e24fa6ba",
       totalSupply: "",       // e.g. "1,000,000,000 (1B)"
-      buyUrl: "",
+      buyUrl: "https://clanker.world/clanker/0xb8c06c6e376df9af5fd56c02a071f2a1e24fa6ba",
       chartUrl: ""
     }
   }
@@ -1494,7 +1494,7 @@ const ARROW = '<svg class="s-arrow" viewBox="0 0 24 24" fill="none" stroke="curr
       $('[data-t="contract"]').textContent = CA;
       const acts = [];
       if (safeUrl(T.buyUrl)) acts.push(`<a class="btn btn-primary" href="${esc(T.buyUrl)}" target="_blank" rel="noopener noreferrer">${L("Buy","Beli")} ${esc(T.ticker||"BLUMI")} ${ext}</a>`);
-      acts.push(`<a class="btn btn-ghost" href="${esc(W.explorer + CA)}" target="_blank" rel="noopener noreferrer">${L("View on " + (W.explorerName||"Explorer"),"Lihat di " + (W.explorerName||"Explorer"))} ${ext}</a>`);
+      if (W.explorer) acts.push(`<a class="btn btn-ghost" href="${esc(W.explorer + CA)}" target="_blank" rel="noopener noreferrer">${L("View on " + (W.explorerName||"Explorer"),"Lihat di " + (W.explorerName||"Explorer"))} ${ext}</a>`);
       if (safeUrl(T.chartUrl)) acts.push(`<a class="btn btn-ghost" href="${esc(T.chartUrl)}" target="_blank" rel="noopener noreferrer">${L("View Chart","Lihat Chart")} ${ext}</a>`);
       $('[data-t="actions"]').innerHTML = acts.join("");
       $('[data-t="title"]').innerHTML = RH ? L('Officially on <span class="grad-text">Base &amp; Robinhood Chain.</span>', 'Resmi di <span class="grad-text">Base &amp; Robinhood Chain.</span>') : L('Officially <span class="grad-text">on Elysium.</span>', 'Resmi <span class="grad-text">di Elysium.</span>');
